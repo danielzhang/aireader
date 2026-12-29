@@ -1,0 +1,115 @@
+# ============================================================
+# 规则清单（结构化）
+# ------------------------------------------------------------
+# 这里决定「什么值得读」。改完下次执行即生效，无需重启。
+# 三轴价值判断：时效与重要度 55 / 成长价值 25 / 热度共振 20
+# ============================================================
+
+version: 1
+
+# ---------- R1 主题闸门 ----------
+# allow 为空表示不限制主题；deny 命中即视为无关（初筛直接丢弃）
+topics:
+  allow:
+    - 大模型
+    - Agent
+    - RAG
+    - 推理
+    - 微调
+    - 多模态
+    - AI 工程化
+    - 算力
+  deny:
+    - 消费电子
+    - 手机测评
+    - 显卡开箱
+    - 招聘
+    - 促销
+
+# ---------- 三轴打分 ----------
+scoring:
+  axes:
+    freshness:
+      weight: 55
+      # [小时, 系数]，超出最后一档按 0 处理
+      curve: [[6, 1.0], [12, 0.9], [24, 0.75], [72, 0.5]]
+      missing_value: 0.7          # 接口未给发布时间时的中性系数
+    growth:
+      weight: 25                  # 由终筛模型判 0-100
+    heat:
+      weight: 20
+      min_sources: 3              # 至少几个独立来源才算「热」
+      bilingual_bonus: 5          # 中英双语同时出现额外加分
+      similarity: 0.5             # 标题相似度聚类阈值（Jaccard）
+
+# ---------- 分类与配额 ----------
+categories:
+  - { name: AI 前沿与研究, min_score: 60, max_items: 6 }
+  - { name: Agent 与工程化, min_score: 60, max_items: 5 }
+  - { name: 模型与工具, min_score: 58, max_items: 4 }
+  - { name: 行业与政策, min_score: 65, max_items: 3 }
+  - { name: 安全与合规, min_score: 58, max_items: 2 }
+  - { name: 深度观点, min_score: 60, max_items: 3 }
+
+# ---------- R6 硬排除（正则，命中即丢弃，不消耗模型） ----------
+exclude_patterns:
+  - '融资|估值|财报|股价|IPO|裁员|任命|涨薪'
+  - '开箱|上手体验|促销|优惠|团购|折扣|秒杀'
+  - '招聘|内推|求职'
+  - '星座|养生|情感八卦'
+  - 'sponsored|advertisement|press ?release|coupon'
+
+# ---------- R7 硬保留（命中即直通，仍参与归类） ----------
+pin_patterns:
+  - 'CVE-\d{4}-\d{4,}'
+  - '重大版本|正式发布|开源发布|开源模型'
+
+# ---------- 筛选与留存 ----------
+selection:
+  max_items: 20
+  max_per_source: 3
+  include_threshold: 60
+  retention_days: 7
+  dedupe_similarity: 0.85
+  min_title_length: 8
+  # 规则兜底时的门槛下移量（growth 是关键词代理值，量纲比模型打分低）
+  rules_threshold_shift: -8
+
+# ---------- R2 来源可信度 ----------
+# 相对基准折算：tier1 给加成，tier3 打折，未列出的一律按 default 处理
+sources_trust:
+  default: 0.75
+  tier1: 0.95
+  tier2: 0.75
+  tier3: 0.45
+  domains:
+    tier1:
+      - openai.com
+      - anthropic.com
+      - deepmind.google
+      - arxiv.org
+      - huggingface.co
+      - ai.meta.com
+      - mistral.ai
+      - qwenlm.github.io
+      - deepseek.com
+    tier2:
+      - techcrunch.com
+      - theverge.com
+      - infoq.com
+      - 36kr.com
+      - jiqizhixin.com
+      - qbitai.com
+      - venturebeat.com
+
+# ---------- 规则兜底打分用的关键词（终筛模型不可用时） ----------
+keywords:
+  boost:
+    - { pattern: 'LLM|大模型|GPT|Claude|Gemini|DeepSeek|Qwen|Llama|Mistral', weight: 18 }
+    - { pattern: 'Agent|RAG|推理|微调|embedding|向量|多模态', weight: 15 }
+    - { pattern: '架构|分布式|高并发|性能|复盘|SLO|工程化', weight: 12 }
+    - { pattern: '开源|open ?source|benchmark|评测|基准', weight: 8 }
+  penalize:
+    - { pattern: '融资|估值|财报|股价', weight: -30 }
+    - { pattern: '开箱|测评|优惠|促销|券', weight: -25 }
+    - { pattern: '科普|入门指南|小白|懒人包', weight: -12 }

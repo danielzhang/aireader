@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><title>首页 / X</title></head>
+<body>
+<div id="react-root">
+  <main role="main">
+    <section aria-labelledby="accessible-list-0" role="region">
+      <h1 id="accessible-list-0">时间线：X 上的关注</h1>
+      <div aria-label="时间线：X 上的关注">
+        <!-- 1. 正常推文：正文两行，时间在 <time datetime>；placementTracking 是曝光埋点，不是广告 -->
+        <article role="article" tabindex="0" data-testid="tweet">
+          <div data-testid="placementTracking"></div>
+          <div data-testid="User-Name">
+            <span>OpenAI</span><span>@OpenAI</span>
+          </div>
+          <div data-testid="tweetText" lang="zh">
+            <span>GPT-5.2 发布：推理与工具调用全面升级。</span>
+            <span>今晚开始灰度。</span>
+          </div>
+          <div role="group">
+            <a href="/OpenAI/status/1800000000000000001">
+              <time datetime="2026-12-22T09:30:00.000Z"></time>
+            </a>
+            <a href="/OpenAI/status/1800000000000000001/analytics">查看数据</a>
+          </div>
+        </article>
+
+        <!-- 2. 转推：带 socialContext，默认过滤 -->
+        <article role="article" tabindex="0" data-testid="tweet">
+          <div data-testid="socialContext">Anthropic 转推了</div>
+          <div data-testid="User-Name">
+            <span>Dario Amodei</span><span>@DarioAmodei</span>
+          </div>
+          <div data-testid="tweetText" lang="en">
+            <span>We published a new interpretability result today.</span>
+          </div>
+          <a href="/DarioAmodei/status/1800000000000000002">
+            <time datetime="2026-12-22T08:10:00.000Z"></time>
+          </a>
+        </article>
+
+        <!-- 3. 推广推文：正文外有「推广」角标，永远过滤 -->
+        <article role="article" tabindex="0" data-testid="tweet">
+          <div data-testid="User-Name">
+            <span>Some Brand</span><span>@somebrand</span>
+          </div>
+          <div><span>推广</span></div>
+          <div data-testid="tweetText" lang="zh"><span>买一送一，限时抢购。</span></div>
+          <a href="/ads/status/1800000000000000009">
+            <time datetime="2026-12-22T07:00:00.000Z"></time>
+          </a>
+        </article>
+
+        <!-- 4. 图片推文：只有 /photo/1 链接，没有 time 节点 -->
+        <article role="article" tabindex="0" data-testid="tweet">
+          <div data-testid="User-Name"><span>Simon Willison</span></div>
+          <div data-testid="tweetText" lang="en">
+            <span>New benchmark run for local models.</span>
+          </div>
+          <a href="/simonw/status/1800000000000000003/photo/1">图片</a>
+        </article>
+
+        <!-- 5. 与第 1 条重复（同一条推文被重渲染），应去重 -->
+        <article role="article" tabindex="0" data-testid="tweet">
+          <div data-testid="tweetText" lang="zh"><span>GPT-5.2 发布：推理与工具调用全面升级。</span></div>
+          <a href="/OpenAI/status/1800000000000000001">
+            <time datetime="2026-12-22T09:30:00.000Z"></time>
+          </a>
+        </article>
+
+        <!-- 6. 正文恰好是「推广」二字，不能被误判成广告 -->
+        <article role="article" tabindex="0" data-testid="tweet">
+          <div data-testid="User-Name"><span>@marketingguy</span></div>
+          <div data-testid="tweetText" lang="zh"><span>推广</span></div>
+          <a href="/marketingguy/status/1800000000000000004">
+            <time datetime="2026-12-22T06:00:00.000Z"></time>
+          </a>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

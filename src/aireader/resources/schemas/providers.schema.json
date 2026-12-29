@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "providers.yaml",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "fetch": {
+      "type": "object",
+      "properties": {
+        "provider": { "enum": ["auto", "doubao_search", "ark_bot", "rss"] },
+        "base_url": { "type": "string" },
+        "api_key_env": { "type": "string" },
+        "timeout_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "per_query_count": { "type": "integer", "minimum": 1 },
+        "max_candidates": { "type": "integer", "minimum": 1 },
+        "time_window_hours": { "type": "integer", "minimum": 1 },
+        "queries": { "type": "array", "items": { "type": "string" } },
+        "ark_bot": {
+          "type": "object",
+          "properties": {
+            "bot_id_env": { "type": "string" },
+            "api_key_env": { "type": "string" },
+            "base_url": { "type": "string" }
+          }
+        },
+        "rss": {
+          "type": "object",
+          "properties": { "timeout_seconds": { "type": "number", "exclusiveMinimum": 0 } }
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "properties": {
+        "provider": { "enum": ["auto", "cli", "openai_compatible", "rules"] },
+        "timeout_seconds": { "type": "number", "exclusiveMinimum": 0 },
+        "batch_size": { "type": "integer", "minimum": 1 },
+        "max_workers": { "type": "integer", "minimum": 1 },
+        "command": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "openai": {
+          "type": "object",
+          "properties": {
+            "base_url": { "type": "string" },
+            "model": { "type": "string" },
+            "api_key_env": { "type": "string" },
+            "timeout_seconds": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装构建工具
+        run: python -m pip install --upgrade pip build
+
+      - name: 校验 tag 与版本号一致
+        run: |
+          version=$(python -c "import sys; sys.path.insert(0, 'src'); import aireader; print(aireader.__version__)")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "tag ${GITHUB_REF_NAME} 与 __version__ ${version} 不一致"
+            exit 1
+          fi
+
+      - name: 构建 wheel 与 sdist
+        run: python -m build
+
+      - name: 打包浏览器扩展
+        run: |
+          cd extension
+          zip -r "../aireader-extension-${GITHUB_REF_NAME}.zip" . -x "*.DS_Store"
+
+      - name: 生成校验和
+        run: |
+          cd dist
+          sha256sum ./*.whl ./*.tar.gz > SHA256SUMS.txt
+
+      - name: 创建 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+            aireader-extension-*.zip
+          generate_release_notes: true

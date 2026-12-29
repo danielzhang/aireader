@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aireader"
+dynamic = ["version"]
+description = "AI Reader：本地运行时的 AI 资讯采集与筛选，配合浏览器插件秒读"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "AIReader contributors" }]
+keywords = ["ai", "news", "rss", "agent", "chrome-extension"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+]
+dependencies = [
+  "requests>=2.31",
+  "PyYAML>=6.0",
+  "feedparser>=6.0",
+  "beautifulsoup4>=4.12",
+  "jsonschema>=4.17",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-cov",
+  "ruff",
+  "mypy",
+  "types-PyYAML",
+  "types-requests",
+  "pre-commit",
+]
+
+[project.scripts]
+aireader = "aireader.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/danielzhang/aireader"
+Repository = "https://github.com/danielzhang/aireader"
+Issues = "https://github.com/danielzhang/aireader/issues"
+Changelog = "https://github.com/danielzhang/aireader/blob/main/CHANGELOG.md"
+
+[tool.setuptools.dynamic]
+version = { attr = "aireader.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aireader*"]
+
+[tool.setuptools.package-data]
+aireader = ["resources/schemas/*.json", "resources/examples/*.yaml"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+ignore_missing_imports = true
+warn_unused_ignores = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

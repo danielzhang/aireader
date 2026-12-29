@@ -1,0 +1,19 @@
+{
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "1. [DeepSeek 开源新模型](https://deepseek.com/blog/v4) 面向长上下文推理\n2. [OpenAI 更新 Agent SDK](https://openai.com/index/agent-sdk) 增加工具调用能力\n"
+      }
+    }
+  ],
+  "references": [
+    {
+      "title": "DeepSeek 开源新模型",
+      "url": "https://deepseek.com/blog/v4",
+      "sitename": "DeepSeek",
+      "snippet": "面向长上下文推理的开源模型"
+    }
+  ]
+}

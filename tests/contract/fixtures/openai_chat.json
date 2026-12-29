@@ -1,0 +1,16 @@
+{
+  "id": "chatcmpl-fixture",
+  "object": "chat.completion",
+  "model": "deepseek-chat",
+  "choices": [
+    {
+      "index": 0,
+      "finish_reason": "stop",
+      "message": {
+        "role": "assistant",
+        "content": "```json\n{\"results\": [{\"id\": \"id-1\", \"category\": \"模型与工具\", \"growth\": 82, \"summary\": \"OpenAI 发布新推理模型，面向 Agent 优化延迟。\", \"reason\": \"给出可复用方法\", \"reject\": false, \"tags\": [\"模型发布\", \"推理\"]}, {\"id\": \"id-2\", \"category\": \"行业与政策\", \"growth\": 30, \"summary\": \"某公司完成融资。\", \"reason\": \"纯事件播报\", \"reject\": true, \"tags\": [\"融资\"]}]}\n```"
+      }
+    }
+  ],
+  "usage": {"prompt_tokens": 512, "completion_tokens": 128}
+}

@@ -1,0 +1,23 @@
+{
+  "ResponseMetadata": {"RequestId": "fixture-request-id", "Action": "GlobalSearch"},
+  "Result": {
+    "DocList": [
+      {
+        "Title": "OpenAI 发布新一代推理模型",
+        "Url": "https://openai.com/index/new-reasoning-model?utm_source=doubao",
+        "Snippet": "<p>摘要内容：面向 Agent 的推理优化</p>",
+        "SiteName": "OpenAI",
+        "PublishTime": "2026-12-21T09:00:00+08:00"
+      },
+      {
+        "title": "Anthropic 更新 Claude 上下文窗口",
+        "url": "https://www.anthropic.com/news/context-window",
+        "summary": "上下文窗口扩到 1M",
+        "site": "Anthropic",
+        "publish_time": 1797797600
+      },
+      {"Title": "缺少链接的节点"},
+      {"Title": "站内跳转不是有效链接", "Url": "/relative/path"}
+    ]
+  }
+}

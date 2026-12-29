@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "accounts.yaml",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "enabled": { "type": "boolean" },
+          "strategy": { "enum": ["http_cookie", "manual_export", "x_timeline", "x_following"] },
+          "url": { "type": "string" },
+          "path": { "type": "string" },
+          "profile": { "type": "string" },
+          "include_reposts": { "type": "boolean" },
+          "limit": { "type": "integer", "minimum": 1 },
+          "auth": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string" },
+              "secret_env": { "type": "string" }
+            }
+          },
+          "extract": {
+            "type": "object",
+            "properties": {
+              "item_selector": { "type": "string" },
+              "title_selector": { "type": "string" },
+              "time_selector": { "type": "string" },
+              "summary_selector": { "type": "string" }
+            }
+          },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

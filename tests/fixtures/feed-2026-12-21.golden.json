@@ -1,0 +1,209 @@
+{
+  "data_date": "2026-12-21",
+  "generated_at": "2026-12-21T15:00:00+08:00",
+  "stale": false,
+  "engine": "rules",
+  "provider": "auto",
+  "stages": {
+    "fetch": "ok:137",
+    "prefilter": "ok:60",
+    "score": "ok:60",
+    "select": "ok:7",
+    "persist": "ok"
+  },
+  "stats": {
+    "candidates": 137,
+    "prefiltered": 60,
+    "scored": 60,
+    "selected": 7,
+    "dropped_rejected": 0,
+    "dropped_unscored": 0,
+    "dropped_low": 43,
+    "dropped_quota": 10,
+    "prefilter": {
+      "input": 137,
+      "short": 0,
+      "denied_domain": 0,
+      "denied_topic": 0,
+      "excluded": 0,
+      "truncated": 77
+    }
+  },
+  "categories": [
+    {
+      "name": "AI 前沿与研究",
+      "count": 3
+    },
+    {
+      "name": "Agent 与工程化",
+      "count": 2
+    },
+    {
+      "name": "模型与工具",
+      "count": 2
+    }
+  ],
+  "items": [
+    {
+      "id": "d1d09a2cb41da4c1",
+      "title": "The <datasette-lite> Web Component (Datasette Advent Day 20)",
+      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+      "source": "Simon Willison",
+      "domain": "simonwillison.net",
+      "category": "AI 前沿与研究",
+      "published_at": "2026-12-20T22:50:17+00:00",
+      "summary": "",
+      "scores": {
+        "freshness": 0.96,
+        "growth": 45,
+        "heat": 20,
+        "trust": 1.0
+      },
+      "score": 68,
+      "reason": "规则评分",
+      "tags": [
+        "工程实践"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    },
+    {
+      "id": "b16045e6b6b2f5f3",
+      "title": "多模态大模型如何重塑科学研究？紫东太初给出AI4S新实践｜MEET2027",
+      "url": "https://www.qbitai.com/2026/12/518027.html",
+      "source": "量子位",
+      "domain": "qbitai.com",
+      "category": "AI 前沿与研究",
+      "published_at": "2026-12-20T09:23:58+00:00",
+      "summary": "科学大模型正在突破人类感知极限",
+      "scores": {
+        "freshness": 0.78,
+        "growth": 78,
+        "heat": 20,
+        "trust": 1.0
+      },
+      "score": 66,
+      "reason": "规则评分",
+      "tags": [
+        "国内"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    },
+    {
+      "id": "1aa92fa036645147",
+      "title": "乐！AI入侵服务器半路去玩游戏，GPT/Claude/Qwen都翻车",
+      "url": "https://www.qbitai.com/2026/12/518072.html",
+      "source": "量子位",
+      "domain": "qbitai.com",
+      "category": "AI 前沿与研究",
+      "published_at": "2026-12-20T12:53:41+00:00",
+      "summary": "俄罗斯方块专治顶级AI",
+      "scores": {
+        "freshness": 0.82,
+        "growth": 63,
+        "heat": 20,
+        "trust": 1.0
+      },
+      "score": 65,
+      "reason": "规则评分",
+      "tags": [
+        "国内"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    },
+    {
+      "id": "c36cc0de04051067",
+      "title": "华为盘古重写三大核心算子！昇腾上最高加速3.5倍，全开源了！",
+      "url": "https://www.qbitai.com/2026/12/518186.html",
+      "source": "量子位",
+      "domain": "qbitai.com",
+      "category": "模型与工具",
+      "published_at": "2026-12-20T13:10:09+00:00",
+      "summary": "从算得更少转向硬件代价最小",
+      "scores": {
+        "freshness": 0.83,
+        "growth": 53,
+        "heat": 20,
+        "trust": 1.0
+      },
+      "score": 63,
+      "reason": "规则评分",
+      "tags": [
+        "国内"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    },
+    {
+      "id": "3aeade938fbaf241",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "source": "OpenAI",
+      "domain": "openai.com",
+      "category": "模型与工具",
+      "published_at": "2026-12-18T08:00:00+00:00",
+      "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the Ope…",
+      "scores": {
+        "freshness": 0.51,
+        "growth": 63,
+        "heat": 20,
+        "trust": 1.15
+      },
+      "score": 55,
+      "reason": "规则评分",
+      "tags": [
+        "大模型"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    },
+    {
+      "id": "7937d54a3be5daec",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "source": "OpenAI",
+      "domain": "openai.com",
+      "category": "Agent 与工程化",
+      "published_at": "2026-12-18T11:30:00+00:00",
+      "summary": "OpenAI measures human oversight in AI research, tracking the…",
+      "scores": {
+        "freshness": 0.52,
+        "growth": 60,
+        "heat": 20,
+        "trust": 1.15
+      },
+      "score": 55,
+      "reason": "规则评分",
+      "tags": [
+        "大模型"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    },
+    {
+      "id": "6bce76f2428a65a8",
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "source": "Google AI Blog",
+      "domain": "blog.google",
+      "category": "Agent 与工程化",
+      "published_at": "2026-12-18T16:00:00+00:00",
+      "summary": "Collage of 2026 research visuals, including a robot in a kit…",
+      "scores": {
+        "freshness": 0.55,
+        "growth": 78,
+        "heat": 20,
+        "trust": 1.0
+      },
+      "score": 54,
+      "reason": "规则评分",
+      "tags": [
+        "大模型"
+      ],
+      "pinned": false,
+      "heat_sources": 1
+    }
+  ]
+}

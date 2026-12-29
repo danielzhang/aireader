@@ -1,0 +1,59 @@
+# ============================================================
+# 供应商配置 —— 决定「信息从哪来」和「谁来筛」
+# ------------------------------------------------------------
+# fetch.provider:
+#   doubao_search  豆包搜索 API（推荐，需 Key）
+#   ark_bot        方舟 Bot + 联网插件（备选，需 Key）
+#   rss            常见 AI 站点 RSS（无需 Key，用于首次试用与降级）
+#
+# score.provider:
+#   cli                 本地 CLI（默认 codex exec，需已登录）
+#   openai_compatible   任意 OpenAI 兼容接口
+#   rules               纯关键词规则（无模型可用时的最终兜底）
+# ============================================================
+
+version: 1
+
+fetch:
+  provider: auto                 # auto：有 Key 走豆包搜索，没有则走 RSS
+  base_url: https://open.feedcoopapi.com/search_api/global_search
+  api_key_env: DOUBAO_SEARCH_KEY
+  timeout_seconds: 60
+  per_query_count: 15            # 单次检索返回条数
+  max_candidates: 60             # 聚合去重后进入终筛的上限
+  time_window_hours: 48
+  queries:                       # 多角度检索，可按需增删
+    - 'AI 大模型 最新发布'
+    - 'AI Agent 工程化 实践'
+    - 'AI 推理 算力 成本'
+    - 'AI 开源模型 工具'
+
+  # 方舟 Bot 备选通道（fetch.provider=ark_bot 时生效）
+  ark_bot:
+    bot_id_env: ARK_BOT_ID
+    api_key_env: ARK_API_KEY
+    base_url: https://ark.cn-beijing.volces.com/api/v3
+
+score:
+  provider: auto                 # auto：本地 CLI 存在就用它，否则用规则
+  timeout_seconds: 300
+  batch_size: 15
+  max_workers: 1
+  command:                       # {schema_file} {out_file} 会被替换成实际路径
+    - codex
+    - exec
+    - --skip-git-repo-check
+    - --ephemeral
+    - --sandbox
+    - read-only
+    - --output-schema
+    - '{schema_file}'
+    - --output-last-message
+    - '{out_file}'
+    - '-'
+
+  # score.provider=openai_compatible 时生效
+  openai:
+    base_url: ${LLM_BASE_URL}
+    model: ${LLM_MODEL}
+    api_key_env: LLM_API_KEY

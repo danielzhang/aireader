@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rules.yaml",
+  "type": "object",
+  "required": ["categories"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "topics": {
+      "type": "object",
+      "properties": {
+        "allow": { "type": "array", "items": { "type": "string" } },
+        "deny": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "axes": {
+          "type": "object",
+          "properties": {
+            "freshness": {
+              "type": "object",
+              "properties": {
+                "weight": { "type": "number" },
+                "curve": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": { "type": "number" }
+                  }
+                },
+                "missing_value": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            },
+            "growth": {
+              "type": "object",
+              "properties": { "weight": { "type": "number" } }
+            },
+            "heat": {
+              "type": "object",
+              "properties": {
+                "weight": { "type": "number" },
+                "min_sources": { "type": "integer", "minimum": 1 },
+                "bilingual_bonus": { "type": "number" },
+                "similarity": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "min_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "max_items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "exclude_patterns": { "type": "array", "items": { "type": "string" } },
+    "pin_patterns": { "type": "array", "items": { "type": "string" } },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "max_items": { "type": "integer", "minimum": 1 },
+        "max_per_source": { "type": "integer", "minimum": 1 },
+        "include_threshold": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "retention_days": { "type": "integer", "minimum": 1 },
+        "dedupe_similarity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "min_title_length": { "type": "integer", "minimum": 0 },
+        "rules_threshold_shift": { "type": "integer" }
+      }
+    },
+    "sources_trust": {
+      "type": "object",
+      "properties": {
+        "default": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tier1": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tier2": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tier3": { "type": "number", "minimum": 0, "maximum": 1 },
+        "domains": {
+          "type": "object",
+          "properties": {
+            "tier1": { "type": "array", "items": { "type": "string" } },
+            "tier2": { "type": "array", "items": { "type": "string" } },
+            "tier3": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "keywords": {
+      "type": "object",
+      "properties": {
+        "boost": { "$ref": "#/$defs/weights" },
+        "penalize": { "$ref": "#/$defs/weights" }
+      }
+    }
+  },
+  "$defs": {
+    "weights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern", "weight"],
+        "properties": {
+          "pattern": { "type": "string" },
+          "weight": { "type": "number" }
+        }
+      }
+    }
+  }
+}

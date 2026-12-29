@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example AI Blog</title>
+    <link>https://example.com</link>
+    <description>AI 站点示例</description>
+    <item>
+      <title>OpenAI 发布新模型并开放 API</title>
+      <link>https://example.com/posts/openai-new-model?utm_source=rss</link>
+      <description>&lt;p&gt;摘要内容：面向 Agent 的推理优化&lt;/p&gt;</description>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>Anthropic 更新开发者文档</title>
+      <link>https://example.com/posts/anthropic-docs</link>
+      <description>第二条摘要</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="popup.html">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/.trae-html-share-packages/extension/popup.html.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

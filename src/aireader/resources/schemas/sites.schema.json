@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sites.yaml",
+  "type": "object",
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "sites": { "$ref": "#/$defs/siteList" },
+    "extra_sites": { "$ref": "#/$defs/siteList" },
+    "extra_queries": { "type": "array", "items": { "type": "string" } },
+    "domains": {
+      "type": "object",
+      "properties": {
+        "allow": { "type": "array", "items": { "type": "string" } },
+        "deny": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "siteList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "rss": { "type": "string" },
+          "tier": { "enum": ["tier1", "tier2", "tier3"] },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

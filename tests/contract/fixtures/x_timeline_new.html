@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><title>Naval (@naval) / X</title></head>
+<body>
+<div id="react-root">
+  <main>
+    <!-- 改版后的推文条目：没有 data-testid，也没有 datetime -->
+    <div role="article">
+      <a href="/naval"><div class="x-avatar"></div></a>
+      <div>
+        <div lang="en">The universe is a positive-sum Stag Hunt, not a zero-sum Prisoner’s Dilemma.</div>
+        <a href="/naval/status/2137620718204641288"><span>15h</span></a>
+      </div>
+    </div>
+
+    <!-- 带引用推文：容器里有两个 status 链接，取第一条（作者本人那条） -->
+    <div role="article">
+      <div lang="en">Most of life is just background, scenery.</div>
+      <a href="/naval/status/2137619378950852715/photo/1"><span>17h</span></a>
+      <div>
+        <a href="/MrEldenThing/status/2137614444280598800"><div lang="en">quoted tweet</div></a>
+      </div>
+    </div>
+
+    <!-- 与第一条重复，应去重 -->
+    <div role="article">
+      <div lang="en">The universe is a positive-sum Stag Hunt, not a zero-sum Prisoner’s Dilemma.</div>
+      <a href="/naval/status/2137620718204641288"><span>15h</span></a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

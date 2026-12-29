@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Reader</title>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-head">
+        <div class="logo">AI</div>
+        <div>
+          <h1 data-i18n="optionsTitle"></h1>
+          <p class="muted" id="version"></p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 data-i18n="optionsRuntime"></h2>
+          <span id="connection" class="pill"></span>
+        </div>
+        <dl class="rows">
+          <div><dt data-i18n="optionsStatus"></dt><dd id="status"></dd></div>
+          <div><dt data-i18n="optionsEngine"></dt><dd id="engine"></dd></div>
+          <div><dt data-i18n="optionsLastRun"></dt><dd id="lastRun"></dd></div>
+          <div><dt data-i18n="optionsTodayItems"></dt><dd id="todayItems"></dd></div>
+        </dl>
+        <div class="buttons">
+          <button id="refresh" class="primary" type="button" data-i18n="optionsRefresh"></button>
+          <button id="markAllRead" type="button" data-i18n="optionsMarkAllRead"></button>
+          <button id="openApi" type="button" data-i18n="optionsOpenApi"></button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 data-i18n="optionsConfigDir"></h2>
+        </div>
+        <div class="copy-row">
+          <code id="configDir"></code>
+          <button class="copy" type="button" data-copy="configDir" data-i18n="optionsCopy"></button>
+        </div>
+        <div class="card-head">
+          <h2 data-i18n="optionsCommands"></h2>
+        </div>
+        <div class="copy-row">
+          <code>aireader config check</code>
+          <button class="copy" type="button" data-copy-text="aireader config check" data-i18n="optionsCopy"></button>
+        </div>
+        <div class="copy-row">
+          <code>aireader doctor</code>
+          <button class="copy" type="button" data-copy-text="aireader doctor" data-i18n="optionsCopy"></button>
+        </div>
+        <p class="muted" data-i18n="optionsHint"></p>
+      </section>
+
+      <footer class="muted" id="footer"></footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

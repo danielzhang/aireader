@@ -1,0 +1,37 @@
+# ============================================================
+# 要抓取的 AI 网站
+# ------------------------------------------------------------
+# 三种用法：
+#   1) sites：具体站点。给 rss 通道用（无需 Key 即可跑通）
+#   2) extra_queries：给豆包搜索通道补充检索角度
+#   3) domains：限定/排除域名
+# 留空的部分不生效，按需填写即可。
+# ============================================================
+
+version: 1
+
+# 常见 AI 站点（已预填，可直接用于试跑）
+sites:
+  - { id: openai,       name: OpenAI,          rss: 'https://openai.com/news/rss.xml',                        tier: tier1, tags: [大模型] }
+  - { id: deepmind,     name: Google DeepMind, rss: 'https://deepmind.google/blog/rss.xml',                   tier: tier1, tags: [研究] }
+  - { id: hf,           name: Hugging Face,    rss: 'https://huggingface.co/blog/feed.xml',                   tier: tier1, tags: [开源模型] }
+  - { id: googleai,     name: Google AI Blog,  rss: 'https://blog.google/technology/ai/rss/',                 tier: tier1, tags: [大模型] }
+  - { id: nvidia,       name: NVIDIA Blog,     rss: 'https://blogs.nvidia.com/feed/',                         tier: tier2, tags: [算力] }
+  - { id: mit_tr_ai,    name: MIT Tech Review, rss: 'https://www.technologyreview.com/topic/artificial-intelligence/feed', tier: tier2, tags: [行业动态] }
+  - { id: vb_ai,        name: VentureBeat AI,  rss: 'https://venturebeat.com/category/ai/feed/',              tier: tier2, tags: [行业动态] }
+  - { id: qbitai,       name: 量子位,           rss: 'https://www.qbitai.com/feed',                           tier: tier2, tags: [国内] }
+  - { id: simonw,       name: Simon Willison,  rss: 'https://simonwillison.net/atom/everything/',             tier: tier2, tags: [工程实践] }
+
+# 你额外想抓的站点，格式同上（rss 留空则只在搜索通道中作为域名偏好）
+extra_sites: []
+#  - { id: my-site, name: 某某, url: '', rss: '', tier: tier2, tags: [] }
+
+# 豆包搜索通道的额外检索角度（英文关键词也建议加几条）
+extra_queries: []
+#  - 'LLM agent framework release'
+#  - 'AI inference cost optimization'
+
+# 域名过滤：allow 非空时只保留这些域名；deny 始终优先
+domains:
+  allow: []
+  deny: []

@@ -1,0 +1,63 @@
+# ============================================================
+# 个人账户内容源（可选）
+# ------------------------------------------------------------
+# 用途：把你「已登录账号里」的关注流 / 收藏 / 订阅抓进来，与公共信息一起参与筛选。
+#
+# 安全约定（重要）：
+#   · 不要把 Cookie / 密码直接写在这个文件里。这里只写环境变量名，真实值放 .env。
+#   · 本文件不在仓库里，只存在于运行目录，不会误提交。
+#   · 只抓你账号可见的内容，不绕过付费墙、不抓他人隐私数据。
+#
+# 三种取数方式：
+#   http_cookie   带 Cookie 直接请求页面，按 CSS 选择器抽取（适合服务端渲染的页面）
+#   manual_export 你手动导出的文件（JSON 列表或每行一个链接）（最稳，推荐先用这个）
+#   x_timeline    X（Twitter）关注流：用本机 Chrome 的登录 profile 渲染后解析
+#                 先执行 aireader x login 手动登录一次，再用 aireader x check 自检
+#   x_following   读你 /following 的关注名单，再逐人抓主页；新关注的人下次自动生效
+# ============================================================
+
+version: 1
+
+accounts: []
+# 示例 1：Cookie 方式
+#  - id: my-collection
+#    name: 我的收藏
+#    enabled: true
+#    strategy: http_cookie
+#    url: 'https://example-ai-site.com/my/bookmarks'
+#    auth:
+#      type: cookie_header
+#      secret_env: MY_SITE_COOKIE      # .env 里写 MY_SITE_COOKIE=xxx
+#    extract:
+#      item_selector: 'article, .item'  # 每条内容的容器
+#      title_selector: 'a'              # 容器内取标题与链接的节点
+#      time_selector: 'time'            # 可选
+#      summary_selector: 'p'            # 可选
+#    tags: [个人订阅]
+#
+# 示例 2：手动导出方式（JSON: [{"title":"","url":"","summary":"","published_at":""}]）
+#  - id: my-export
+#    name: 导出清单
+#    enabled: true
+#    strategy: manual_export
+#    path: '~/Documents/ai-clippings.json'
+#    tags: [个人订阅]
+#
+# 示例 3：X（Twitter）关注流（需要本机装有 Chrome）
+#  - id: x-home
+#    name: X 关注流
+#    enabled: true
+#    strategy: x_timeline
+#    url: https://x.com/home          # 也可以换成某个列表：https://x.com/i/lists/<id>
+#    profile: ~/Library/Application Support/AIReader/chrome-x   # 登录态目录，默认即此
+#    include_reposts: false           # 是否把转推也收进来
+#    tags: [个人订阅]
+#
+# 示例 4：X「我关注的人」（关注名单自动跟随，推荐）
+#  - id: x-following
+#    name: X 我关注的人
+#    enabled: true
+#    strategy: x_following
+#    url: https://x.com/<你的用户名>/following
+#    limit: 20                        # 最多跟多少人，默认 20（每人约 7-8 秒）
+#    tags: [个人订阅]
